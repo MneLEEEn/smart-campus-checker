@@ -77,6 +77,29 @@ describe('Smart Campus Room Booking Validation (AC1 - AC5)', () => {
     expect(result.available).toBe(false);
   });
 
+  // Issue #2: the decision alone is not enough - the message has to say what to change.
+  it('T07b: the 121-minute rejection explains the limit and the required reduction (Issue #1)', () => {
+    const input = { ...baseInput, start: 720, end: 841 };
+    const result = checkBookingAvailability(input, baseRoom, existingBookings);
+    const message = result.reasons.join(' ');
+
+    expect(result.available).toBe(false);
+    expect(message).toContain('at most 120 minutes');
+    expect(message).toContain('2 hours');
+    expect(message).toContain('Your request is 121 minutes');
+    expect(message).toContain('shorten it by 1 minute or more');
+  });
+
+  it('T07c: the same message scales to a larger overrun without changing the decision (Issue #2)', () => {
+    const input = { ...baseInput, start: 720, end: 1020 }; // 300 minutes
+    const result = checkBookingAvailability(input, baseRoom, existingBookings);
+    const message = result.reasons.join(' ');
+
+    expect(result.available).toBe(false);
+    expect(message).toContain('Your request is 300 minutes');
+    expect(message).toContain('shorten it by 180 minutes or more');
+  });
+
   // --- Overlaps (T08 - T12) ---
   it('T08: touching interval before existing booking should be Allowed (AC4)', () => {
     const input = { ...baseInput, start: 540, end: 600, currentTime: 480 };

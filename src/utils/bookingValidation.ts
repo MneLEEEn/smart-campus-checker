@@ -7,6 +7,7 @@ import {
   isRoomBlocked,
   isWellFormed,
   startsInFuture,
+  MAX_DURATION_MINUTES,
   MINUTES_IN_DAY,
   type Interval,
   type Violation,
@@ -82,8 +83,17 @@ function describe(violation: Violation): string {
       return 'Start time must be before end time.';
     case 'START_NOT_IN_FUTURE':
       return `Start time must be after the current time (${minutesToLabel(violation.currentTime ?? 0)}).`;
-    case 'TOO_LONG':
-      return `Booking exceeds the 120-minute limit (requested ${violation.duration} minutes).`;
+    case 'TOO_LONG': {
+      // Issue #1: state the limit, the requested duration and the required reduction,
+      // so a 121-minute request tells the student exactly what to change.
+      const requested = violation.duration ?? 0;
+      const excess = Math.max(0, requested - MAX_DURATION_MINUTES);
+      const unit = excess === 1 ? 'minute' : 'minutes';
+      return (
+        `A booking can be at most ${MAX_DURATION_MINUTES} minutes (2 hours). ` +
+        `Your request is ${requested} minutes - shorten it by ${excess} ${unit} or more.`
+      );
+    }
     case 'OVERLAP': {
       const booking = violation.booking;
       return `Overlaps an existing booking (${minutesToLabel(booking?.start ?? 0)} – ${minutesToLabel(booking?.end ?? 0)}).`;
