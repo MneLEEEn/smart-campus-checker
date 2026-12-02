@@ -1,0 +1,31 @@
+{
+  "$comment": "Form schema. The page renders these controls instead of hand-written markup.",
+  "title": "Smart Campus - Room Availability (low-code)",
+  "submitLabel": "Check availability",
+  "fields": [
+    {
+      "id": "startTime",
+      "label": "Start time",
+      "type": "time",
+      "default": "13:00"
+    },
+    {
+      "id": "duration",
+      "label": "Duration (minutes)",
+      "type": "number",
+      "default": 60,
+      "min": 0,
+      "max": 480
+    },
+    {
+      "id": "roomStatus",
+      "label": "Room status",
+      "type": "select",
+      "default": "open",
+      "options": [
+        { "value": "open", "label": "Open" },
+        { "value": "blocked", "label": "Blocked for maintenance" }
+      ]
+    }
+  ]
+}

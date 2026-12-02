@@ -1,0 +1,18 @@
+{
+  "$comment": "Low-code data source: one fictional room and its existing bookings. Times are minutes from midnight.",
+  "room": {
+    "id": "engineering-101",
+    "name": "Engineering 101",
+    "blocked": false,
+    "blockedReason": "Room is closed for maintenance."
+  },
+  "bookings": [
+    { "id": "b1", "start": 540, "end": 600 },
+    { "id": "b2", "start": 660, "end": 750 }
+  ],
+  "constraints": {
+    "minDuration": 1,
+    "maxDuration": 120,
+    "currentTime": 480
+  }
+}

@@ -1,0 +1,15 @@
+--- a/src/utils/bookingValidation.ts
++++ b/src/utils/bookingValidation.ts
+@@ -50,12 +50,11 @@
+     }
+ 
+-    // AC4: no overlap with existing bookings
+-    bookings.sort((a, b) => a.start - b.start);
++    // AC4: no overlap with existing bookings (touching endpoints allowed)
+     const roomBookings = bookings.filter((b) => b.roomId === request.roomId);
+     for (const b of roomBookings) {
+-      if (start <= b.end && end >= b.start) {
++      if (start < b.end && end > b.start) {
+         reasons.push(`Overlaps an existing booking (${minutesToLabel(b.start)} – ${minutesToLabel(b.end)}).`);
+       }
+     }
